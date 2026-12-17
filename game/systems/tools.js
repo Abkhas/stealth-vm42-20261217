@@ -1,0 +1,1 @@
+export const TOOLS=[{name:'Cork',price:25,count:2,fn:'Toss it: the clatter draws a warden.'},{name:'Soot',price:150,count:1,fn:'Puff it: lamps forget you for 6s.'},{name:'Pick',price:75,count:1,fn:'Hold E: open a sealed ledger case.'}];

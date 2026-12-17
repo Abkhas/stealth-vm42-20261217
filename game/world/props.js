@@ -1,0 +1,1 @@
+export function propsFor(room,seed){const out=[];let s=seed;const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};const kinds=['crate','shelf','barrel','chart','bench','gear','sack','desk'];for(let i=0;i<14;i++)out.push({kind:kinds[i%8],x:room.x+18+rnd()*(room.w-52),y:room.y+34+rnd()*(room.h-62),w:18+rnd()*20,h:12+rnd()*12});return out}

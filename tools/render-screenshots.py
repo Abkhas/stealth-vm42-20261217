@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Render the 4 screenshots from the real game in headless Chromium."""
+"""Render the 4 screenshots from the real game in headless Chromium.
+Window is 1024x720 because headless shell crops 80px; we crop the
+top 1024x640 so shots are exact real renders, never composited."""
 import functools
 import http.server
 import pathlib
@@ -39,7 +41,6 @@ for name, shot in SHOTS:
         check=True, capture_output=True)
     from PIL import Image
     path = ROOT / "screenshots" / name
-    image = Image.open(path).convert("RGB")
-    image = image.crop((0,0,1024,640))
+    image = Image.open(path).convert("RGB").crop((0, 0, 1024, 640))
     image.save(path, quality=88)
     print(name, image.size, path.stat().st_size)
